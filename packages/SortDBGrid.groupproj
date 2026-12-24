@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{83D1B4D2-EBD2-5E16-8B8B-2786F4CA075E}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="SortDBGridRT.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="SortDBGridDT.dproj">
+            <Dependencies>SortDBGridRT.dproj</Dependencies>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="SortDBGridRT">
+        <MSBuild Projects="SortDBGridRT.dproj"/>
+    </Target>
+    <Target Name="SortDBGridRT:Clean">
+        <MSBuild Projects="SortDBGridRT.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="SortDBGridRT:Make">
+        <MSBuild Projects="SortDBGridRT.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="SortDBGridDT">
+        <MSBuild Projects="SortDBGridDT.dproj"/>
+    </Target>
+    <Target Name="SortDBGridDT:Clean">
+        <MSBuild Projects="SortDBGridDT.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="SortDBGridDT:Make">
+        <MSBuild Projects="SortDBGridDT.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="SortDBGridRT;SortDBGridDT"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="SortDBGridRT:Clean;SortDBGridDT:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="SortDBGridRT:Make;SortDBGridDT:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>
